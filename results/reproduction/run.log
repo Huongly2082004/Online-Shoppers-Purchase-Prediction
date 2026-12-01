@@ -1,0 +1,62 @@
+===== EXPERIMENT REPRODUCTION LOG =====
+Execution time: 2026-12-01 14:29:28.370939
+
+===== ENVIRONMENT =====
+Python version: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+Pandas version: 2.2.3
+NumPy version: 2.4.6
+Scikit-learn version: 1.6.1
+Joblib version: 1.6.0
+Random seed: 42
+
+===== DATA SPLIT =====
+Random seed: 42
+Train samples: 8543
+Validation samples: 1831
+Test samples: 1831
+
+===== HYPERPARAMETER TUNING =====
+              Model                                                                                     Best Parameters  Best CV PR-AUC
+Logistic Regression                                                                              {'classifier__C': 0.1}        0.648443
+      Decision Tree                                     {'classifier__max_depth': 5, 'classifier__min_samples_leaf': 5}        0.685180
+      Random Forest {'classifier__max_depth': None, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 300}        0.743534
+
+===== VALIDATION RESULTS =====
+              Model  Best Threshold  Validation Precision  Validation Recall  Validation F1  Validation PR-AUC
+Logistic Regression        0.592583              0.606811           0.685315       0.643678           0.684860
+      Decision Tree        0.729527              0.650794           0.716783       0.682196           0.682907
+      Random Forest        0.323333              0.644654           0.716783       0.678808           0.724361
+
+===== TEST METRICS =====
+              Model  Threshold  Accuracy  Precision   Recall  F1-score  ROC-AUC   PR-AUC
+Logistic Regression   0.592583  0.878209   0.595745 0.685315  0.637398 0.895053 0.625796
+      Decision Tree   0.729527  0.894047   0.643750 0.720280  0.679868 0.916454 0.671863
+      Random Forest   0.323333  0.890224   0.626866 0.734266  0.676329 0.920506 0.724668
+
+===== CONFUSION MATRIX =====
+              Model  Threshold   TN  FP  FN  TP
+Logistic Regression   0.592583 1412 133  90 196
+      Decision Tree   0.729527 1431 114  80 206
+      Random Forest   0.323333 1420 125  76 210
+
+===== BOOTSTRAP 95% CI =====
+              Model    Metric  Lower 95% CI  Upper 95% CI
+Logistic Regression  Accuracy      0.862370      0.893501
+Logistic Regression Precision      0.541806      0.647059
+Logistic Regression    Recall      0.630864      0.736852
+Logistic Regression        F1      0.591357      0.679054
+Logistic Regression    PR-AUC      0.566885      0.688633
+Logistic Regression   ROC-AUC      0.875384      0.912939
+      Decision Tree  Accuracy      0.880393      0.907701
+      Decision Tree Precision      0.589038      0.696594
+      Decision Tree    Recall      0.665563      0.773281
+      Decision Tree        F1      0.633967      0.719580
+      Decision Tree    PR-AUC      0.614021      0.726741
+      Decision Tree   ROC-AUC      0.899155      0.932321
+      Random Forest  Accuracy      0.875478      0.904424
+      Random Forest Precision      0.575750      0.679417
+      Random Forest    Recall      0.680147      0.784727
+      Random Forest        F1      0.631918      0.717221
+      Random Forest    PR-AUC      0.670806      0.773723
+      Random Forest   ROC-AUC      0.902526      0.936289
