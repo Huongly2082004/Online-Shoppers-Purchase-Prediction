@@ -305,3 +305,52 @@ Các kết quả thực nghiệm trong giai đoạn tuần 5–7 được lưu t
 | `shap_top3_explanations.csv` | Giải thích 3 đặc trưng đóng góp chính cho từng phiên truy cập |
 
 Các biểu đồ đánh giá và giải thích mô hình được lưu trong `results/figures/`, bao gồm ma trận nhầm lẫn, đường Precision–Recall, Feature Importance và SHAP Summary Plot.
+
+## 16. Bằng chứng đánh giá và khả năng tái lập
+
+### 16.1. Phân bố dữ liệu sau khi chia tập
+
+Dữ liệu được chia theo tỷ lệ 70% Training, 15% Validation và 15% Test bằng phương pháp phân tầng (Stratified Split), với random seed = 42.
+
+Kết quả phân bố lớp của từng tập được lưu tại:
+
+- `results/split_class_distribution.csv`
+
+### 16.2. Lựa chọn ngưỡng quyết định
+
+Ngưỡng phân loại của ba mô hình Logistic Regression, Decision Tree và Random Forest được lựa chọn dựa trên đường Precision–Recall và F1-score của tập Validation. Tập Test không được sử dụng để lựa chọn ngưỡng.
+
+Kết quả được lưu tại:
+
+- `results/validation_threshold_results.csv`
+- `results/optimal_thresholds.csv`
+
+### 16.3. Ma trận nhầm lẫn
+
+Các giá trị True Negative (TN), False Positive (FP), False Negative (FN) và True Positive (TP) trên tập Test được lưu tại:
+
+- `results/confusion_matrix_values.csv`
+
+Hình ảnh ma trận nhầm lẫn của từng mô hình nằm trong thư mục `results/figures/`.
+
+### 16.4. Khoảng tin cậy Bootstrap 95%
+
+Khoảng tin cậy 95% được ước lượng bằng phương pháp Bootstrap trên tập Test với 2.000 lần lặp và random seed = 42.
+
+Kết quả được lưu tại:
+
+- `results/test_metrics_confidence_intervals.csv`
+
+### 16.5. Hồ sơ tái lập thực nghiệm
+
+Các thông tin phục vụ kiểm tra và tái lập thực nghiệm được lưu trong thư mục:
+
+`results/reproduction/`
+
+Bao gồm:
+
+- `environment.txt`: phiên bản Python và các thư viện sử dụng.
+- `run.log`: nhật ký thực nghiệm, cấu hình chia dữ liệu, Cross Validation và Bootstrap.
+- `README_reproduction.md`: hướng dẫn tái lập thực nghiệm.
+
+Random seed được cố định bằng 42.
