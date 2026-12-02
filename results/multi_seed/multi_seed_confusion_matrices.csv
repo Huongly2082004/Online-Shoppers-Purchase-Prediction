@@ -1,0 +1,10 @@
+Seed,Model,TN,FP,FN,TP
+42,Logistic Regression,1412,133,90,196
+42,Decision Tree,1431,114,80,206
+42,Random Forest,1420,125,76,210
+21,Logistic Regression,1411,134,90,196
+21,Decision Tree,1436,109,64,222
+21,Random Forest,1404,141,58,228
+7,Logistic Regression,1448,97,107,179
+7,Decision Tree,1472,73,100,186
+7,Random Forest,1442,103,75,211
