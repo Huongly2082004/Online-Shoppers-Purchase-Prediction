@@ -442,3 +442,30 @@ Các tệp kết quả nhiều seed, SHAP và log tái lập được đóng gó
 - `results/shap/`
 - `results/reproduction/`
 
+
+## 18. Demo xếp hạng Top-K phiên truy cập
+
+Đề tài xây dựng chức năng xếp hạng các phiên truy cập theo xác suất mua hàng dự đoán từ ba mô hình:
+
+- Logistic Regression
+- Decision Tree
+- Random Forest
+
+Với mỗi mô hình, hệ thống thực hiện:
+
+- Tính xác suất mua hàng của từng phiên truy cập trên tập Test.
+- Sử dụng ngưỡng quyết định được lựa chọn từ tập Validation.
+- Phân loại phiên truy cập theo ngưỡng đã lựa chọn.
+- Sắp xếp các phiên theo xác suất mua hàng giảm dần.
+- Trích xuất Top 10 phiên truy cập có xác suất mua hàng cao nhất.
+
+Các thông tin được lưu trong bảng kết quả gồm mã phiên truy cập, thứ hạng, mô hình, xác suất mua hàng, ngưỡng quyết định và kết quả dự đoán.
+
+**Kết quả được lưu tại:**
+
+- `results/demo_topk_evidence.zip`: Gói bằng chứng kết quả Demo Top-K.
+- Bên trong gói ZIP có các bảng Top 10 riêng cho từng mô hình và bảng tổng hợp.
+
+Lưu ý: Xác suất dự đoán thể hiện mức độ đánh giá của mô hình, không đảm bảo phiên truy cập chắc chắn phát sinh mua hàng.
+
+
