@@ -1,0 +1,65 @@
+REPRODUCIBILITY LOG - ONLINE SHOPPERS PURCHASE PREDICTION
+=================================================================
+Execution time: 2026-12-02T11:51:39.368588
+Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+Pandas: 2.2.3
+NumPy: 2.4.6
+Scikit-learn: 1.6.1
+SHAP: 0.54.1
+Joblib: 1.6.0
+
+DATASET
+X shape: (12205, 17)
+y shape: (12205,)
+Missing values in X: 0
+Random seeds: [42, 21, 7]
+Train/Validation/Test: 70% / 15% / 15%
+Cross-validation tuning: Stratified 5-fold
+Threshold selection: Validation PR curve, maximum F1
+
+MULTI-SEED TEST RESULTS
+ Seed               Model  Threshold  Accuracy  Precision   Recall       F1  ROC_AUC   PR_AUC
+   42 Logistic Regression   0.592583  0.878209   0.595745 0.685315 0.637398 0.895053 0.625796
+   42       Decision Tree   0.729527  0.894047   0.643750 0.720280 0.679868 0.916454 0.671863
+   42       Random Forest   0.323333  0.890224   0.626866 0.734266 0.676329 0.920506 0.724668
+   21 Logistic Regression   0.576623  0.877662   0.593939 0.685315 0.636364 0.904395 0.660034
+   21       Decision Tree   0.711035  0.905516   0.670695 0.776224 0.719611 0.927767 0.720206
+   21       Random Forest   0.276667  0.891316   0.617886 0.797203 0.696183 0.934396 0.763189
+    7 Logistic Regression   0.620283  0.888585   0.648551 0.625874 0.637011 0.909107 0.651129
+    7       Decision Tree   0.801817  0.905516   0.718147 0.650350 0.682569 0.908431 0.700328
+    7       Random Forest   0.316667  0.902785   0.671975 0.737762 0.703333 0.934215 0.765800
+
+MULTI-SEED THRESHOLDS
+ Seed               Model  Best_Threshold  Validation_F1
+   42 Logistic Regression        0.592583       0.643678
+   42       Decision Tree        0.729527       0.682196
+   42       Random Forest        0.323333       0.678808
+   21 Logistic Regression        0.576623       0.634146
+   21       Decision Tree        0.711035       0.655791
+   21       Random Forest        0.276667       0.663594
+    7 Logistic Regression        0.620283       0.670103
+    7       Decision Tree        0.801817       0.664323
+    7       Random Forest        0.316667       0.681818
+
+THREE-SEED SUMMARY
+              Model  Accuracy_mean  Accuracy_std  Precision_mean  Precision_std  Recall_mean  Recall_std  F1_mean   F1_std  ROC_AUC_mean  ROC_AUC_std  PR_AUC_mean  PR_AUC_std
+      Decision Tree       0.901693      0.006622        0.677531       0.037666     0.715618    0.063066 0.694016 0.022207      0.917551     0.009715     0.697466    0.024298
+Logistic Regression       0.881486      0.006155        0.612745       0.031022     0.665501    0.034318 0.636924 0.000523      0.902852     0.007153     0.645653    0.017764
+      Random Forest       0.894775      0.006958        0.638909       0.028986     0.756410    0.035371 0.691948 0.013992      0.929706     0.007968     0.751219    0.023031
+
+THRESHOLD SUMMARY
+              Model     mean      std      min      max
+      Decision Tree 0.747460 0.047974 0.711035 0.801817
+Logistic Regression 0.596496 0.022092 0.576623 0.620283
+      Random Forest 0.305556 0.025240 0.276667 0.323333
+
+SHAP OUTPUT FILES
+results/shap/shap_feature_importance.png
+results/shap/shap_summary_plot.png
+results/shap/shap_top3_session_explanations.csv
+
+PROJECT OUTPUTS
+results/multi_seed/
+results/shap/
+results/reproduction/
