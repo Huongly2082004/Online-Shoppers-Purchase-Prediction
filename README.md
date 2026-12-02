@@ -147,87 +147,81 @@ Phân bố loại phiên truy cập:
 | New_Visitor | 1.693 |
 | Other | 81 |
 
-## 8. Mã hóa dữ liệu
 
-Các biến phân loại được mã hóa để chuyển đổi dữ liệu về dạng có thể sử dụng làm đầu vào cho các mô hình dự đoán.
+## 8. Mã hóa và tiền xử lý dữ liệu
 
-Sau khi mã hóa:
+Dữ liệu sau khi loại bỏ bản ghi trùng gồm 12.205 phiên truy cập và 17 đặc trưng đầu vào.
 
-- Kích thước dữ liệu: 12.205 × 29
-- Số đặc trưng đầu vào: 28
-- Biến mục tiêu: Revenue
+Các biến phân loại được xử lý bằng One-Hot Encoding. Đối với các đặc trưng số, phương pháp tiền xử lý được lựa chọn tùy theo mô hình:
 
-Các đặc trưng đầu vào sau khi mã hóa gồm:
+- Logistic Regression: sử dụng StandardScaler để chuẩn hóa đặc trưng số.
+- Decision Tree và Random Forest: giữ nguyên giá trị đặc trưng số bằng passthrough, không thực hiện chuẩn hóa.
 
-- Administrative
-- Administrative_Duration
-- Informational
-- Informational_Duration
-- ProductRelated
-- ProductRelated_Duration
-- BounceRates
-- ExitRates
-- PageValues
-- SpecialDay
-- OperatingSystems
-- Browser
-- Region
-- TrafficType
-- Weekend
-- Month_Aug
-- Month_Dec
-- Month_Feb
-- Month_Jul
-- Month_June
-- Month_Mar
-- Month_May
-- Month_Nov
-- Month_Oct
-- Month_Sep
-- VisitorType_New_Visitor
-- VisitorType_Other
-- VisitorType_Returning_Visitor
+Quy trình tiền xử lý được xây dựng bằng ColumnTransformer và Pipeline của Scikit-learn.
 
-Dữ liệu sau xử lý được lưu tại:
+Các bước mã hóa và chuẩn hóa được tích hợp trực tiếp vào Pipeline của từng mô hình. Khi huấn luyện và tìm kiếm siêu tham số bằng GridSearchCV, các transformer được fit trên phần dữ liệu training của từng fold, không fit trên tập Validation hoặc Test.
 
-`data/processed/online_shoppers_processed.csv`
+Cách tổ chức này giúp hạn chế rò rỉ dữ liệu (Data Leakage).
+
+Dữ liệu đầu vào trước khi đưa vào Pipeline có kích thước:
+
+- X: 12.205 × 17
+- y: 12.205 quan sát
+
+Các biến phân loại được mã hóa bên trong Pipeline trong quá trình huấn luyện và dự đoán.
+
+
 
 ## 9. Chia dữ liệu
 
-Dữ liệu được chia thành ba tập Train, Validation và Test.
+Dữ liệu được chia thành ba tập Train, Validation và Test theo tỷ lệ:
 
-| Tập dữ liệu | Số dòng | Số đặc trưng |
+- Train: 70%
+- Validation: 15%
+- Test: 15%
+
+Phương pháp chia dữ liệu: Stratified Split nhằm duy trì tỷ lệ phân bố của biến mục tiêu Revenue giữa các tập.
+
+Trong thực nghiệm nhiều random seed, các seed được sử dụng gồm 42, 21 và 7.
+
+Kích thước các tập dữ liệu trong thực nghiệm:
+
+| Tập dữ liệu | Số phiên truy cập | Số đặc trưng đầu vào |
 |---|---:|---:|
-| Train | 7.323 | 28 |
-| Validation | 2.441 | 28 |
-| Test | 2.441 | 28 |
+| Train | 8.543 | 17 |
+| Validation | 1.831 | 17 |
+| Test | 1.831 | 17 |
 
-Tỷ lệ phân bố biến mục tiêu được duy trì gần tương đương giữa ba tập.
+Phân bố lớp trong lần thực nghiệm với seed = 42:
 
-### Train
+| Tập dữ liệu | Revenue = False | Revenue = True |
+|---|---:|---:|
+| Train | 7.207 (84,36%) | 1.336 (15,64%) |
+| Validation | 1.545 (84,38%) | 286 (15,62%) |
+| Test | 1.545 (84,38%) | 286 (15,62%) |
 
-- False: 84,36%
-- True: 15,64%
+Kết quả phân bố lớp được lưu tại:
 
-### Validation
+- `results/split_class_distribution.csv`
+- `results/multi_seed/`
 
-- False: 84,39%
-- True: 15,61%
 
-### Test
+## 10. Quy trình tiền xử lý trong Pipeline
 
-- False: 84,35%
-- True: 15,65%
+Đề tài sử dụng Pipeline kết hợp ColumnTransformer để thực hiện tiền xử lý dữ liệu và huấn luyện mô hình trong cùng một quy trình.
 
-## 10. Chuẩn hóa dữ liệu
+Quy trình gồm:
 
-Các đặc trưng đầu vào được chuẩn hóa trước khi sử dụng cho các bước xây dựng mô hình.
+1. Phân chia đặc trưng số và đặc trưng phân loại.
+2. Sử dụng StandardScaler cho đặc trưng số của Logistic Regression.
+3. Sử dụng OneHotEncoder(handle_unknown="ignore") cho đặc trưng phân loại.
+4. Đối với Decision Tree và Random Forest, đặc trưng số được giữ nguyên bằng passthrough.
+5. Kết hợp bước tiền xử lý với thuật toán phân loại trong Pipeline.
 
-Kích thước dữ liệu sau chuẩn hóa:
+GridSearchCV thực hiện huấn luyện Pipeline trên dữ liệu training. Vì vậy, các transformer chỉ được fit trên dữ liệu training của từng fold trong Cross Validation.
 
-- Train: 7.323 × 28
-- Validation: 2.441 × 28
-- Test: 2.441 × 28
+Tập Validation được sử dụng để lựa chọn ngưỡng quyết định. Tập Test chỉ được sử dụng để đánh giá cuối cùng, không tham gia lựa chọn ngưỡng.
+
 
 ## 11. Cấu trúc thư mục
 
@@ -354,3 +348,97 @@ Bao gồm:
 - `README_reproduction.md`: hướng dẫn tái lập thực nghiệm.
 
 Random seed được cố định bằng 42.
+
+
+## 17. Thực nghiệm nhiều Random Seed
+
+Để kiểm tra độ ổn định của mô hình và hạn chế sự phụ thuộc vào một lần chia dữ liệu duy nhất, đề tài thực hiện thực nghiệm với ba random seed:
+
+- Seed 42
+- Seed 21
+- Seed 7
+
+Các lần thực nghiệm sử dụng cùng tỷ lệ chia dữ liệu 70% Train, 15% Validation và 15% Test, đồng thời duy trì phương pháp phân tầng Stratified Split.
+
+### 17.1. Các mô hình thực nghiệm
+
+Ba mô hình được sử dụng:
+
+- Logistic Regression
+- Decision Tree
+- Random Forest
+
+Các mô hình được đánh giá bằng Accuracy, Precision, Recall, F1-score, ROC-AUC và PR-AUC.
+
+### 17.2. Lựa chọn ngưỡng quyết định
+
+Đối với từng mô hình và từng random seed, ngưỡng quyết định được lựa chọn dựa trên tập Validation thông qua đường Precision-Recall và F1-score.
+
+Tập Test không được sử dụng để lựa chọn ngưỡng.
+
+Ngưỡng được lựa chọn sau đó được áp dụng để phân loại trên tập Test.
+
+Kết quả ngưỡng của từng lần thực nghiệm được lưu tại:
+
+- `results/multi_seed/multi_seed_thresholds.csv`
+- `results/multi_seed/threshold_summary.csv`
+
+### 17.3. Kết quả thực nghiệm trên ba random seed
+
+Kết quả đánh giá trên tập Test của từng mô hình qua ba random seed được lưu tại:
+
+- `results/multi_seed/multi_seed_results.csv`
+
+Bảng tổng hợp giá trị trung bình và độ lệch chuẩn của các chỉ số đánh giá được lưu tại:
+
+- `results/multi_seed/three_seed_summary.csv`
+
+Các chỉ số được tổng hợp gồm Accuracy, Precision, Recall, F1-score, ROC-AUC và PR-AUC.
+
+Việc xem xét giá trị trung bình và độ lệch chuẩn giúp đánh giá cả hiệu quả dự đoán và mức độ ổn định của mô hình giữa các lần chia dữ liệu.
+
+### 17.4. Ma trận nhầm lẫn qua ba seed
+
+Các giá trị TN, FP, FN và TP của ba mô hình trong từng lần thực nghiệm được lưu tại:
+
+- `results/multi_seed/multi_seed_confusion_matrices.csv`
+
+### 17.5. Giải thích mô hình bằng SHAP
+
+Đề tài sử dụng SHAP để giải thích kết quả dự đoán của mô hình, tập trung vào Random Forest.
+
+Các kết quả SHAP bao gồm:
+
+- `results/shap/shap_feature_importance.png`: biểu đồ mức độ quan trọng của đặc trưng theo SHAP.
+- `results/shap/shap_summary_plot.png`: biểu đồ tổng quan tác động của các đặc trưng đến dự đoán.
+- `results/shap/shap_top3_session_explanations.csv`: ba đặc trưng có đóng góp nổi bật đối với từng phiên truy cập được phân tích.
+
+SHAP hỗ trợ giải thích những đặc trưng làm tăng hoặc giảm đầu ra dự đoán của mô hình, qua đó giúp việc đánh giá kết quả có tính minh bạch hơn.
+
+### 17.6. Hồ sơ tái lập thực nghiệm
+
+Các thông tin phục vụ tái lập được lưu tại:
+
+- `results/reproduction/environment.txt`: thông tin môi trường và phiên bản thư viện.
+- `results/reproduction/run.log`: nhật ký thực nghiệm.
+- `results/reproduction/run_multi_seed.log`: nhật ký chạy ba random seed.
+- `results/reproduction/README_reproduction.md`: hướng dẫn tái lập.
+
+Các thư viện và phiên bản được ghi nhận trong môi trường thực nghiệm gồm:
+
+- Python 3.13.18
+- Pandas 2.2.3
+- NumPy 2.4.6
+- Scikit-learn 1.6.1
+- Joblib 1.6.0
+- SHAP 0.54.1
+- Matplotlib 3.10.0
+- Seaborn 0.13.2
+
+Các tệp kết quả nhiều seed, SHAP và log tái lập được đóng gói tại:
+
+- `results/week5_7_final_evidence.zip` (nếu lưu ZIP tại thư mục results).
+- `results/multi_seed/`
+- `results/shap/`
+- `results/reproduction/`
+
