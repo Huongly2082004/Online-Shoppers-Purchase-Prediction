@@ -468,4 +468,43 @@ Các thông tin được lưu trong bảng kết quả gồm mã phiên truy c�
 
 Lưu ý: Xác suất dự đoán thể hiện mức độ đánh giá của mô hình, không đảm bảo phiên truy cập chắc chắn phát sinh mua hàng.
 
+## 19. Giải thích mô hình bằng SHAP
+
+Đề tài sử dụng SHAP (SHapley Additive exPlanations) để giải thích kết quả dự đoán của mô hình Random Forest, giúp xác định mức độ và chiều tác động của các đặc trưng đến khả năng mua hàng của một phiên truy cập.
+
+### 19.1. Giải thích toàn cục (Global SHAP)
+
+Phân tích Global SHAP được sử dụng để đánh giá mức độ ảnh hưởng của các đặc trưng trên toàn bộ tập dữ liệu được giải thích.
+
+Kết quả cho thấy `PageValues` là đặc trưng có mức độ ảnh hưởng lớn nhất đến đầu ra mô hình. Các đặc trưng tiếp theo gồm `ExitRates`, `Month_Nov`, `ProductRelated_Duration` và `BounceRates`.
+
+Các kết quả được lưu tại:
+
+- `results/shap/shap_global_summary.png`
+- `results/shap/shap_global_importance.png`
+- `results/shap/shap_global_importance.csv`
+
+### 19.2. Giải thích cục bộ (Local SHAP)
+
+SHAP Waterfall được sử dụng để giải thích đóng góp của các đặc trưng đối với từng phiên truy cập cụ thể.
+
+Ba phiên truy cập được lựa chọn để minh họa gồm:
+
+- Session 0: xác suất dự đoán mua hàng khoảng 0.003.
+- Session 9: xác suất dự đoán mua hàng khoảng 0.917.
+- Session 15: xác suất dự đoán mua hàng khoảng 0.560.
+
+Các biểu đồ Waterfall thể hiện những đặc trưng làm tăng hoặc giảm đầu ra dự đoán của mô hình.
+
+Các tệp được lưu tại:
+
+- `results/shap/waterfall/waterfall_session_0.png`
+- `results/shap/waterfall/waterfall_session_9.png`
+- `results/shap/waterfall/waterfall_session_15.png`
+
+### 19.3. Kết quả giải thích Top-3
+
+Bảng `shap_top3_session_explanations.csv` lưu ba đặc trưng có đóng góp nổi bật đối với từng phiên truy cập được phân tích, cùng giá trị SHAP và chiều tác động.
+
+Qua đó, hệ thống không chỉ đưa ra xác suất dự đoán mà còn hỗ trợ giải thích những yếu tố ảnh hưởng đến kết quả.
 
