@@ -1,7 +1,15 @@
-Python version: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Python version: 3.13.18
 Platform: Linux-6.6.159+-x86_64-with-glibc2.39
-Pandas version: 2.2.3
+
 NumPy version: 2.4.6
+Pandas version: 2.2.3
 Scikit-learn version: 1.6.1
 Joblib version: 1.6.0
-Random seed: 42
+SHAP version: 0.54.1
+Matplotlib version: 3.10.0
+Seaborn version: 0.13.2
+Streamlit version: 1.68.0
+gdown version: 5.2.2
+
+Main random seed: 42
+Additional evaluation seeds: 7, 21
