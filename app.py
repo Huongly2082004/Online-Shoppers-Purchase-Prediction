@@ -156,9 +156,8 @@ with st.form("prediction_form"):
         month = st.selectbox(
             "Month",
             [
-                "Jan", "Feb", "Mar", "Apr", "May",
-                "June", "Jul", "Aug", "Sep", "Oct",
-                "Nov", "Dec"
+                "Feb", "Mar", "May", "June", "Jul",
+                "Aug", "Sep", "Oct", "Nov", "Dec"
             ]
         )
 
